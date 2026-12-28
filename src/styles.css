@@ -16,3 +16,27 @@
 .job-closed{background:#fbeaea;color:#a12d2d}.deadline-closed{color:#a12d2d}
 
 .email-application-button{border-color:#48499b}
+
+.job-search {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 16px;
+  background:white;
+  color:#48499b;
+  border:1px solid #bfc1db;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+.job-search:focus-within { outline:2px solid #48499b; outline-offset:2px }
+.job-search input {
+  flex:1;
+  min-width:0;
+  padding:14px 0;
+  border:0;
+  outline:none;
+  font:inherit;
+  font-size:16px;
+  color:inherit;
+}
+.search-feedback:not(:empty) { margin-bottom:16px; color:#48499b }

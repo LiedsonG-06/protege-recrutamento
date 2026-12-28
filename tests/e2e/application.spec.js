@@ -50,3 +50,25 @@ for(const [width,height] of [[360,800],[390,844],[768,1024],[1440,900]]) {
     await page.getByRole('link',{name:'Enviar candidatura por e-mail'}).scrollIntoViewIfNeeded();await expect(page.getByRole('link',{name:'Enviar candidatura por e-mail'})).toBeInViewport();await page.screenshot({path:`test-results/email-${width}.png`});
   });
 }
+
+for (const width of [360, 1440]) {
+  test(`pesquisa de vagas a ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height:800});
+    await page.clock.setFixedTime(new Date('2026-12-28T12:00:00+02:00'));
+    await page.goto('/');
+    const search = page.getByRole('searchbox');
+    const cards = page.locator('.job-card');
+    await search.fill('WASH macomia');
+    await expect(cards).toHaveCount(1);
+    await expect(cards).toContainText('Especialista WASH');
+    await search.fill('guija');
+    await expect(cards).toHaveCount(3);
+    await search.fill('Gaza');
+    await expect(cards).toHaveCount(4);
+    await search.fill('xyz');
+    await expect(page.getByRole('status')).toContainText('Nenhuma vaga');
+    await search.clear();
+    await expect(cards).toHaveCount(5);
+    await expect(cards.first()).toContainText('Macomia');
+  });
+}
