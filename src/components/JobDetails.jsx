@@ -10,15 +10,16 @@ export default function JobDetails({ job, deadline, closed, onApply }) {
     <span className="section-kicker">ANÚNCIO DE {job.count === 1 ? 'VAGA' : 'VAGAS'}</span>
     <h2 id="modal-title">{job.title}</h2>
     <p className="modal-subtitle">{job.subtitle}</p>
-    <p className="modal-project">No âmbito do {project.name}.</p>
+    <p className="modal-project">{job.intro ?? `No âmbito do ${project.name}.`}</p>
     <dl className="job-facts">
-      <div><dt><MapPin size={15}/> Local de trabalho</dt><dd>Província de Gaza — {job.district}</dd></div>
+      <div><dt><MapPin size={15}/> Local de trabalho</dt><dd>{job.location ?? `Província de Gaza — ${job.district}`}</dd></div>
       <div><dt><BriefcaseBusiness size={15}/> Número de vagas</dt><dd>{job.count} {job.count === 1 ? 'posto' : 'postos'}</dd></div>
       {job.contractType && <div><dt><FileText size={15}/> Tipo de contrato</dt><dd>{job.contractType}</dd></div>}
       <div><dt><CalendarDays size={15}/> Duração</dt><dd>{job.duration}</dd></div>
       {job.reportsTo && <div><dt><UserRound size={15}/> Reporta a</dt><dd>{job.reportsTo}</dd></div>}
       <div><dt><CalendarDays size={15}/> Data limite</dt><dd>{closed ? <strong className="deadline-closed">Encerrado</strong> : <>{deadline} <small>(hora de Maputo)</small></>}</dd></div>
     </dl>
+    {job.about && <><h3>Sobre a PROTEGE</h3><p>{job.about}</p></>}
 
     <h3>Objectivo do cargo</h3>
     <p>{job.objective || job.description}</p>
@@ -39,9 +40,10 @@ export default function JobDetails({ job, deadline, closed, onApply }) {
     <List items={job.applicationDocs}/>
     <p className="form-hint">Envie os documentos por e-mail para <a href={`mailto:${project.email}`}>{project.email}</a> com o assunto «{job.emailSubject}».</p>
 
+    {job.selection && <p>{job.selection}</p>}
     <div className="safeguarding-box">
       <strong>Recrutamento seguro</strong>
-      <p>Os/as candidatos/as seleccionados/as estarão sujeitos/as a verificação de referências, validação documental e outras verificações apropriadas. A contratação depende da assinatura do Código de Conduta, da Declaração de Integridade, da Declaração de Conflito de Interesses e dos compromissos de Salvaguarda, PEAAS e Protecção da Criança.</p>
+      {job.safeguarding ? <p>{job.safeguarding}</p> : <p>Os/as candidatos/as seleccionados/as estarão sujeitos/as a verificação de referências, validação documental e outras verificações apropriadas. A contratação depende da assinatura do Código de Conduta, da Declaração de Integridade, da Declaração de Conflito de Interesses e dos compromissos de Salvaguarda, PEAAS e Protecção da Criança.</p>}
       <p>Apenas os/as candidatos/as pré-seleccionados/as serão contactados/as. A PROTEGE não cobra qualquer pagamento em nenhuma fase do recrutamento.</p>
     </div>
 

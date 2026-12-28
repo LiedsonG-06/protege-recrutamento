@@ -255,9 +255,62 @@ export const jobs = [
       'Experiência comprovada na supervisão de equipas multidisciplinares de campo.',
     ],
   },
+  {
+    id: 'wash',
+    title: 'Especialista WASH / Engenheiro(a)',
+    subtitle: 'Água, Saneamento e Higiene – A.4',
+    count: 1,
+    district: 'Macomia, Cabo Delgado',
+    districts: [
+      'Macomia'
+    ],
+    location: 'Distrito de Macomia, Cabo Delgado, com deslocações às comunidades de intervenção sujeitas a validação e condições de segurança',
+    intro: 'No âmbito do projecto “Resposta Humanitária Integrada de Protecção, WASH e Segurança Alimentar para Populações Vulneráveis nas comunidades de Mucojo e Quiterajo, Macomia” (CBPF-MOZ-26-R-NGO-NSFT-41878), com Financiamento do Fundo Humanitário de Moçambique, a Associação PROTEGE pretende recrutar um/a Especialista WASH/Engenheiro/a para apoiar a implementação da componente de Água, Saneamento e Higiene no distrito de Macomia, província de Cabo Delgado.',
+    about: 'A Associação PROTEGE é uma organização da sociedade civil moçambicana, orientada pelos princípios humanitários de humanidade, imparcialidade, neutralidade e independência; comprometida com a promoção da resiliência comunitária, segurança alimentar e nutricional, protecção, género, inclusão social, meios de vida sustentáveis, água, saneamento e fortalecimento institucional das comunidades vulneráveis.',
+    duration: 'Até ao final do período de execução do projecto, 31 de Maio de 2027, conforme data efectiva de contratação',
+    contractType: 'Prazo certo',
+    reportsTo: 'Coordenador/a do Projecto',
+    deadlineAt: '2027-01-05T00:00:00+02:00',
+    objective: 'Assegurar a avaliação, planeamento, supervisão técnica, controlo de qualidade e acompanhamento das intervenções WASH do projecto, incluindo a reabilitação de seis pontos de água, a qualidade da água, a gestão comunitária das infra-estruturas e o apoio técnico à distribuição de kits de dignidade e higiene.',
+    responsibilities: [
+      'Realizar avaliações técnicas e priorização de seis fontes/pontos de água, elaborando especificações, medições e planos de reabilitação.',
+      'Supervisionar obras e prestadores de serviços, verificando materiais, componentes de bombas, qualidade, segurança e cumprimento das especificações.',
+      'Coordenar testes de qualidade da água, verificações de funcionalidade e recepção técnica das infra-estruturas reabilitadas.',
+      'Apoiar o estabelecimento ou reforço de seis comités comunitários de água, a formação em operação e manutenção e a entrega de kits de manutenção.',
+      'Acompanhar tecnicamente a aquisição e distribuição de 1.000 kits de dignidade e higiene, em articulação com a equipa de Protecção.',
+      'Preparar relatórios técnicos, fichas de obra, registos de qualidade e evidências fotográficas autorizadas para monitoria e reporte.',
+      'Coordenar com serviços distritais competentes, Cluster WASH, comunidades e equipa do projecto, evitando sobreposições e assegurando soluções sustentáveis.',
+      'Integrar medidas de segurança, inclusão da deficiência, género, protecção, AAP, PEAAS e salvaguardas ambientais e sociais em todas as actividades.'
+    ],
+    education: 'Licenciatura em Engenharia Civil, Engenharia Hidráulica, Engenharia Sanitária, Engenharia de Recursos Hídricos ou área equivalente. Formação complementar em WASH constitui vantagem.',
+    experience: [
+      'Experiência comprovada em avaliação, reabilitação e supervisão de infra-estruturas de abastecimento de água, especialmente pontos de água comunitários.',
+      'Experiência em fiscalização de obras, elaboração de especificações técnicas, medições e controlo de qualidade.',
+      'Experiência em testes de qualidade da água e formação de estruturas comunitárias de operação e manutenção constitui vantagem.',
+      'Experiência em projectos humanitários, em Cabo Delgado ou em áreas rurais e de difícil acesso constitui vantagem.'
+    ],
+    technicalSkills: [
+      'Capacidade de interpretar desenhos, especificações, medições e orçamentos de obras.',
+      'Conhecimentos de sistemas de bombas manuais, segurança em obra e boas práticas ambientais.',
+      'Capacidade de produzir relatórios técnicos e utilizar Word e Excel.',
+      'Fluência em português; conhecimento de línguas locais de Cabo Delgado constitui vantagem.'
+    ],
+    behaviouralSkills: [
+      'Integridade, capacidade de trabalho em equipa, comunicação comunitária, autonomia e respeito pelos princípios humanitários.'
+    ],
+    applicationDocs: [
+      'Carta de motivação;',
+      'Curriculum Vitae actualizado;',
+      'Cópias dos certificados académicos e profissionais relevantes;',
+      'Contactos de pelo menos três referências profissionais, incluindo o último local de trabalho.'
+    ],
+    emailSubject: 'Candidatura – Especialista WASH/Engenheiro – Macomia',
+    selection: 'Candidaturas recebidas por divulgação pública ou indicação profissional serão avaliadas segundo os mesmos critérios de mérito e adequação à função.',
+    safeguarding: 'A PROTEGE adopta tolerância zero relativamente à fraude, corrupção, exploração, abuso e assédio sexual, violência contra crianças, discriminação e retaliação. A pessoa seleccionada estará sujeita a verificação documental e de referências e deverá assinar o Código de Conduta, Declaração de Integridade, Declaração de Conflito de Interesses e compromissos institucionais de salvaguarda, PEAAS e protecção da criança.',
+  },
 ];
 
-export const districtsFor = job => job.id === 'supervisor' ? ['Massangena'] : ['Guijá', 'Mapai', 'Massangena'];
+export const districtsFor = job => job.districts ?? (job.id === 'supervisor' ? ['Massangena'] : ['Guijá', 'Mapai', 'Massangena']);
 export const deadlineFor = job => job.deadlineAt || project.deadlineAt;
 export const isJobClosed = (job, now = Date.now()) => now >= Date.parse(deadlineFor(job));
 export function formatDeadline(value) {

@@ -5,7 +5,7 @@ Portal estático React/Vite para consultar vagas e preparar candidaturas por e-m
 ## Funcionamento
 
 1. Consultar as vagas e abrir os detalhes.
-2. Clicar em «Candidatar-me» e seleccionar o distrito. Supervisor/a Distrital permite apenas Massangena; as outras vagas permitem Guijá, Mapai e Massangena.
+2. Clicar em «Candidatar-me» e seleccionar o distrito. Supervisor/a Distrital permite apenas Massangena; Especialista WASH / Engenheiro(a) permite apenas Macomia e as restantes vagas permitem Guijá, Mapai e Massangena.
 3. «Enviar candidatura por e-mail» abre o programa de e-mail do candidato com destinatário, assunto e mensagem-modelo.
 4. O candidato preenche os seus dados, inclui três referências, anexa os documentos exigidos e confirma o envio no seu serviço de e-mail.
 
@@ -37,7 +37,7 @@ Destino institucional previsto: `https://recrutamento.protege.org.mz`. Este repo
 
 Editar `src/config/jobs.js` para actualizar anúncios, distritos, documentos, assuntos e destinatário. `project.deadlineAt` define o prazo comum; uma vaga pode indicar `deadlineAt` próprio.
 
-O limite actual é `2026-11-21T00:00:00+02:00` (exclusivo): último minuto válido em Maputo, **20 de Novembro de 2026 às 23:59**. A interface fecha automaticamente os botões e mantém os anúncios consultáveis. O horário exacto continua sujeito à decisão institucional.
+O prazo de Macomia termina a **4 de Janeiro de 2027 às 23:59** (Maputo). Para Gaza, o limite é `2026-11-21T00:00:00+02:00` (exclusivo): último minuto válido em Maputo, **20 de Novembro de 2026 às 23:59**. A interface fecha automaticamente os botões e mantém os anúncios consultáveis. O horário exacto continua sujeito à decisão institucional.
 
 A indicação usa o relógio do navegador e não impede o envio manual de e-mails após o prazo. A equipa de recrutamento deve verificar a hora de recepção na caixa de correio e a documentação recebida.
 
